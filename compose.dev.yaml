@@ -1,0 +1,38 @@
+# Optional development overlay: live source mounts + Vite HMR.
+# Usage: docker compose -f compose.yaml -f compose.dev.yaml up
+#
+# The default compose.yaml keeps building static production bundles. This
+# overlay replaces the frontend command with the Vite dev server and mounts
+# Laravel source directories so ordinary edits do not require a rebuild.
+# Dependencies/Dockerfile changes still require `docker compose ... up --build`.
+
+services:
+  backend:
+    volumes:
+      - ./backend/app:/var/www/html/app
+      - ./backend/bin:/var/www/html/bin
+      - ./backend/bootstrap/app.php:/var/www/html/bootstrap/app.php
+      - ./backend/bootstrap/providers.php:/var/www/html/bootstrap/providers.php
+      - ./backend/config:/var/www/html/config
+      - ./backend/database:/var/www/html/database
+      - ./backend/phpunit.xml:/var/www/html/phpunit.xml
+      - ./backend/public:/var/www/html/public
+      - ./backend/resources:/var/www/html/resources
+      - ./backend/routes:/var/www/html/routes
+      - ./backend/tests:/var/www/html/tests
+      - ./backend/artisan:/var/www/html/artisan
+
+  frontend:
+    build:
+      target: deps
+    environment:
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    volumes:
+      - ./frontend:/app
+      - frontend-dev-node-modules:/app/node_modules
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173", "--strictPort"]
+    ports: !override
+      - "8080:5173"
+
+volumes:
+  frontend-dev-node-modules:

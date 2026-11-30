@@ -1,0 +1,28 @@
+<?php
+
+use Illuminate\Cookie\Middleware\EncryptCookies;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Laravel\Sanctum\Http\Middleware\AuthenticateSession;
+
+return [
+    /*
+     * Origins that may make stateful (cookie-authenticated) requests.
+     * The frontend origin must be listed here for SPA authentication.
+     */
+    'stateful' => array_values(array_filter(explode(',', env(
+        'SANCTUM_STATEFUL_DOMAINS',
+        'localhost,localhost:8080,127.0.0.1,127.0.0.1:8080'
+    )))),
+
+    'guard' => ['web'],
+
+    'expiration' => null,
+
+    'token_prefix' => env('SANCTUM_TOKEN_PREFIX', ''),
+
+    'middleware' => [
+        'authenticate_session' => AuthenticateSession::class,
+        'encrypt_cookies' => EncryptCookies::class,
+        'validate_csrf_token' => ValidateCsrfToken::class,
+    ],
+];
