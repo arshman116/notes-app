@@ -102,7 +102,7 @@ export function QuickDraftDialog({ open, onOpenChange }: QuickDraftDialogProps) 
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="relative max-w-[520px] gap-5 overflow-hidden rounded-3xl p-5 sm:p-6">
+      <DialogContent className="max-w-[520px] gap-5 overflow-hidden rounded-3xl p-5 sm:p-6">
         <svg
           aria-hidden="true"
           viewBox="0 0 120 90"
